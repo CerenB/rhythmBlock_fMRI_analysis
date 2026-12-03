@@ -70,7 +70,7 @@ bidsFFX('contrasts', opt, funcFWHM);
 % %bidsResults(opt, funcFWHM);
 %
 % % % group level univariate
-conFWHM = 0;
+conFWHM = 8;
 bidsRFX('smoothContrasts', opt, funcFWHM, conFWHM);
 bidsRFX('RFX', opt, funcFWHM, conFWHM);
 %
