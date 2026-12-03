@@ -29,18 +29,22 @@ opt = getOptionBlock();
 
 opt.anatMask = 0;
 opt.maskType = 'whole-brain';
-[opt.funcMask, opt.maskType] = getMaskFile(opt);
+opt = getMaskFile(opt);
 
 % opt.maskType = 'neurosynth';
 % opt.funcMask = getMaskFile(opt);
 
+% not sure why we added this option, but 
+opt.calculateAverage = 1;
+
 % want to save each run FFT results
 opt.saveEachRun = 0;
 
-for iSmooth = [0 2 6]
+for iSmooth = [6] % 0 2 
 
   opt.FWHM = iSmooth; % 0 2 3 or 6mm smoothing
 
+  % add here a function looks into .tsv file for simple/complex
   % step size
   opt.nStepsPerPeriod = 2;
   % run fft
