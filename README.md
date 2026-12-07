@@ -10,8 +10,20 @@
 [![Build Status](https://travis-ci.com/Remi-gau/template_matlab_analysis.svg?branch=master)](https://travis-ci.com/Remi-gau/template_matlab_analysis)
 
 
-# Template repository for matlab analysis project
+# RhythmBlock fMRI Analysis
 
+Frequency-domain analysis of Fast Periodic Stimulation (FPS) fMRI data for rhythm categorization.
+
+## FFT Analysis Documentation
+
+For information about the phase-aligned FFT analysis implementation and the √n scaling corrections, see the documentation in the `docs/` folder:
+
+- **[docs/README.md](docs/README.md)** - Start here for navigation and overview
+- **[docs/QUICK_START_GUIDE.md](docs/QUICK_START_GUIDE.md)** - Copy-paste ready MATLAB code and troubleshooting
+- **[docs/PHASE_ALIGNMENT_EXPLANATION.md](docs/PHASE_ALIGNMENT_EXPLANATION.md)** - Understanding phase cancellation and the aligned method
+- **[docs/DETAILED_CODE_CHANGES.md](docs/DETAILED_CODE_CHANGES.md)** - Line-by-line code explanations
+- **[docs/BEFORE_AND_AFTER.md](docs/BEFORE_AND_AFTER.md)** - Signal strength comparison and results
+- **[docs/FFT_ANALYSIS_CHANGES_SUMMARY.md](docs/FFT_ANALYSIS_CHANGES_SUMMARY.md)** - Summary of changes and manuscript guidance
 
 ## Content
 
