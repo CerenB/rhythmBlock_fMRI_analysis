@@ -44,13 +44,14 @@ for iSmooth = [6] % 0 2
 
   opt.FWHM = iSmooth; % 0 2 3 or 6mm smoothing
 
-  % add here a function looks into .tsv file for simple/complex
-  % step size
+  % Sound versus silence: average the run time courses before the FFT.
   opt.nStepsPerPeriod = 2;
-  % run fft
+  opt.fftAvgMethod = 'time';
   calculateSNR(opt);
 
+  % Category frequency: average magnitudes to avoid cancellation across runs.
   opt.nStepsPerPeriod = 4;
+  opt.fftAvgMethod = 'magnitude';
   calculateSNR(opt);
 end
 
