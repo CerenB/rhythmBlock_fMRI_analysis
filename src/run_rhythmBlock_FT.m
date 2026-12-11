@@ -53,13 +53,31 @@ for iSmooth = [6] % 0 2
   opt.nStepsPerPeriod = 4;
   opt.fftAvgMethod = 'magnitude';
   calculateSNR(opt);
+
+  % Category frequency: phase-aligned averaging for maximum sensitivity
+  opt.nStepsPerPeriod = 4;
+  opt.fftAvgMethod = 'aligned';
+  calculateSNR(opt);
 end
 
-%%
-% group analysis - for now only in MNI
+
+%% group analysis - for now only in MNI
 % individual space would require fsaverage
-opt.nStepsPerPeriod = 4;
+
 opt.FWHM = 6;
+% Group average for Step 2 (time domain)
+opt.nStepsPerPeriod = 2;
+opt.fftAvgMethod = 'time';
+opt = groupAverageSNR(opt);
+
+% Group average for Step 4 (magnitude)
+opt.nStepsPerPeriod = 4;
+opt.fftAvgMethod = 'magnitude';
+opt = groupAverageSNR(opt);
+
+% Group average for Step 4 (aligned)
+opt.nStepsPerPeriod = 4;
+opt.fftAvgMethod = 'aligned';
 opt = groupAverageSNR(opt);
 
 %% visualisation - 18.11.2021
